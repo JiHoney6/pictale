@@ -1,3 +1,11 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:b8c59b6038e2ae729aa5388d9cfc4b175ff7cf1d3829739c03f25636a3269f94
-size 1190
+package com.pictale.timezone.service;
+
+import com.pictale.timezone.dto.TimezoneResponseDto;
+
+import java.util.List;
+
+public interface TimezoneService {
+    List<TimezoneResponseDto> getAllTimezones();
+    TimezoneResponseDto getTimezoneById(Long id);
+
+}
