@@ -1,20 +1,3 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-
-import Home from './pages/Home'
-import About from './pages/About'
-import Focus from './pages/Focus'
-
-function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/focus" element={<Focus />} />
-      </Routes>
-    </BrowserRouter>
-  )
-}
-
-export default App
-
+version https://git-lfs.github.com/spec/v1
+oid sha256:0a0d78500a41148cd8f665375c4a138ffe36843032becb82db80547c772a3097
+size 533
