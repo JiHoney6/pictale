@@ -1,13 +1,3 @@
-import { Routes } from "react-router-dom";
-
-// TODO: Welcome 컴포넌트가 구현되면 import 추가
-// import Welcome from "../pages/onboarding/Welcome";
-
-export default function OnboardingRoutes() {
-  return (
-    <Routes>
-      {/* TODO: Welcome 컴포넌트가 구현되면 라우트 추가 */}
-      {/* <Route path="/welcome" element={<Welcome />} /> */}
-    </Routes>
-  );
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:f7b27e03ae80c4ac758ccd83c47d829a7813d668d08b228461a46f7091393cb3
+size 890
