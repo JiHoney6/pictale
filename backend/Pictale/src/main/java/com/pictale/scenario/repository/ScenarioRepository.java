@@ -1,14 +1,3 @@
-package com.pictale.scenario.repository;
-
-import com.pictale.scenario.domain.Scenario;
-import org.springframework.data.jpa.repository.EntityGraph;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
-
-import java.util.Optional;
-
-@Repository
-public interface ScenarioRepository extends JpaRepository<Scenario, Long> {
-    @EntityGraph(attributePaths = {"subject", "scenes"})
-    Optional<Scenario> findById(Long id);
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:4269d177695b6d4e0e49a995173da9539831bbc51d663d9005c52a9b73b2ebf8
+size 555
