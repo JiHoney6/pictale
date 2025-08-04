@@ -1,17 +1,3 @@
-package com.pictale.user.dto.response;
-
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-
-import java.time.LocalDate;
-
-@Getter
-@AllArgsConstructor
-public class UserMyInfoResponseDto {
-    private String email;
-    private String userName;
-    private String nickname;
-    private String profileImage;
-    private LocalDate birthday;
-    private boolean state;
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:94106ae0ff4adc10f79adc1c7f1fb6f434622d5c50aba1d967e3f60569652a8a
+size 1019
