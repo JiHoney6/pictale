@@ -1,3 +1,13 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:d22208eef69676f13ad45ba3d8b05ce2dab283658a40b8cadd362661865b46fc
-size 897
+package com.pictale.wordimage.repository;
+
+import com.pictale.wordimage.domain.WordImage;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface WordImageRepository extends JpaRepository<WordImage, Long> {
+    Optional<WordImage> findByWordImageIdAndUser_UserId(Long wordImageId, Long userId);
+}
