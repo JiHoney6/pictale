@@ -1,14 +1,3 @@
-package com.pictale.word.service;
-
-import com.pictale.word.dto.response.WordDetailResponseDto;
-import com.pictale.word.dto.response.WordResponseDto;
-import jakarta.annotation.Nullable;
-
-import java.util.List;
-
-public interface WordService {
-    List<WordResponseDto> getAllWords();
-    WordResponseDto getWordById(Long id);
-    List<WordResponseDto> getWordsByGroupId(Long groupId);
-    WordDetailResponseDto getWordDetail(Long wordId,@Nullable Long wordImageId);
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:733e22619413a09853f28c5842e947fb098ff04f6e0c2f716dfff2aaee1d3d3a
+size 693
