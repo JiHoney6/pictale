@@ -1,16 +1,3 @@
-import React from "react";
-import CenterLayout from "./core-layouts/CenterLayout";
-
-interface OnboardingLayoutProps {
-  children: React.ReactNode;
-}
-
-const OnboardingLayout: React.FC<OnboardingLayoutProps> = ({ children }) => {
-  return (
-    <CenterLayout
-      centerSlot={<div className="onboarding-container">{children}</div>}
-    />
-  );
-};
-
-export default OnboardingLayout;
+version https://git-lfs.github.com/spec/v1
+oid sha256:ddc46cec49f75d42a0cfd8c62481c7399ec9c61987e15115b5c2d7931d0ccb4a
+size 663
