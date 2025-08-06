@@ -1,20 +1,3 @@
-// LoginButton.tsx
-import React from "react";
-import { Link } from "react-router-dom";
-import "./LoginButton.css";
-
-interface LoginButtonProps {
-  label: string;
-  to: string;
-  type?: "filled" | "outlined";
-}
-
-const LoginButton: React.FC<LoginButtonProps> = ({ label, to, type = "filled" }) => {
-  return (
-    <Link to={to} className={`login-button ${type === "filled" ? "filled" : "outlined"}`}>
-      {label}
-    </Link>
-  );
-};
-
-export default LoginButton;
+version https://git-lfs.github.com/spec/v1
+oid sha256:5c91782c1261e8736abb7c5fc96d817746322dd6f77b2c18c9c864373c844111
+size 959
