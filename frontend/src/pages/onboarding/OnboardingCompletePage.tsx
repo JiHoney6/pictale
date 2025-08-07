@@ -1,16 +1,3 @@
-import React from "react";
-import OnboardingLayout from "../../components/layouts/OnboardingLayout";
-
-const OnboardingCompletePage: React.FC = () => {
-  return (
-    <OnboardingLayout>
-      <div className="onboarding-complete-page">
-        <h1>온보딩 완료!</h1>
-        <p>온보딩이 성공적으로 완료되었습니다.</p>
-        {/* TODO: 완료 페이지 내용 구현 */}
-      </div>
-    </OnboardingLayout>
-  );
-};
-
-export default OnboardingCompletePage;
+version https://git-lfs.github.com/spec/v1
+oid sha256:bb652fb6ca12dad7c56973779b597837aa5e0a7a350d22b0e132d892f680b042
+size 1011
