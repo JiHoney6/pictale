@@ -1,10 +1,3 @@
-import type { CharacterData } from "./types";
-
-export const CHARACTERS: CharacterData[] = [
-  { id: 1, text: "공주", image: null },
-  { id: 2, text: "기사", image: null },
-  { id: 3, text: "마법사", image: null },
-  { id: 4, text: "용사", image: null },
-  { id: 5, text: "왕자", image: null },
-  { id: 6, text: "요정", image: null },
-];
+version https://git-lfs.github.com/spec/v1
+oid sha256:203e155fcfd24824646afac239b99d27cb4b7f5319b8aab2c72e5da3dbd22216
+size 748
