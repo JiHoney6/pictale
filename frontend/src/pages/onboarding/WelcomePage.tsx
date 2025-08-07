@@ -1,16 +1,3 @@
-import React from "react";
-import OnboardingLayout from "../../components/layouts/OnboardingLayout";
-
-const WelcomePage: React.FC = () => {
-  return (
-    <OnboardingLayout>
-      <div className="welcome-page">
-        <h1>환영합니다!</h1>
-        <p>이곳은 Welcome 페이지입니다.</p>
-        {/* TODO: Welcome 페이지 내용 구현 */}
-      </div>
-    </OnboardingLayout>
-  );
-};
-
-export default WelcomePage;
+version https://git-lfs.github.com/spec/v1
+oid sha256:707f02d345a184d5ce7c1dfc8edbf49ba815ed17612b84f12c573277687fb58f
+size 923
