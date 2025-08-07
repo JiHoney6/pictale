@@ -1,16 +1,3 @@
-import React from "react";
-import OnboardingLayout from "../../components/layouts/OnboardingLayout";
-
-const RegisterPage: React.FC = () => {
-  return (
-    <OnboardingLayout>
-      <div className="register-page">
-        <h1>등록</h1>
-        <p>이곳은 Register 페이지입니다.</p>
-        {/* TODO: 등록 폼 구현 */}
-      </div>
-    </OnboardingLayout>
-  );
-};
-
-export default RegisterPage;
+version https://git-lfs.github.com/spec/v1
+oid sha256:d69735f50d5e339484608b9781c830fd2f6b0485f3f24593f5582449cc721156
+size 2028
