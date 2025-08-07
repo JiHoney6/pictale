@@ -1,17 +1,3 @@
-// 모든 스토리 데이터를 한 곳에서 import할 수 있도록 하는 통합 export 파일
-
-export { SUBJECTS } from "./subjects";
-export { BACKGROUNDS } from "./backgrounds";
-export { CHARACTERS } from "./characters";
-export { OBJECTS } from "./objects";
-export { EMOTIONS } from "./emotions";
-export { ACTIONS } from "./actions";
-
-export type {
-  SubjectData,
-  BackgroundData,
-  CharacterData,
-  ObjectData,
-  EmotionData,
-  ActionData,
-} from "./types";
+version https://git-lfs.github.com/spec/v1
+oid sha256:f49859961a8bc2b1cad880e656304d57de5765011411ae1318c1d92d4de1e99b
+size 665
