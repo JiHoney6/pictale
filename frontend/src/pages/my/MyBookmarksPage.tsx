@@ -1,15 +1,3 @@
-import React from "react";
-import BookMarksLayout from "../../components/layouts/MyBookMarksLayout";
-
-const MyBookmarksPage: React.FC = () => {
-  return (
-    <BookMarksLayout>
-      <div style={{ padding: "2rem", textAlign: "center" }}>
-        <h1>내 책갈피</h1>
-        <p>여기에 책갈피 내용이 들어갑니다.</p>
-      </div>
-    </BookMarksLayout>
-  );
-};
-
-export default MyBookmarksPage;
+version https://git-lfs.github.com/spec/v1
+oid sha256:0cf9a1d45fe987ab04eff396ec8dce827857ad66f01a4ee0079dfd4e403b9cb8
+size 7196

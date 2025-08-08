@@ -1,15 +1,3 @@
-import React from "react";
-import FeedsLayout from "../../components/layouts/MyFeedsLayout";
-
-const MyFeedsPage: React.FC = () => {
-  return (
-    <FeedsLayout>
-      <div style={{ padding: "2rem", textAlign: "center" }}>
-        <h1>내 그림책</h1>
-        <p>여기에 그림책 피드 내용이 들어갑니다.</p>
-      </div>
-    </FeedsLayout>
-  );
-};
-
-export default MyFeedsPage;
+version https://git-lfs.github.com/spec/v1
+oid sha256:58d9ee1b11e58274c9622a58809dc43e9bc754acec7573a44c97fd47b970ed31
+size 7204
