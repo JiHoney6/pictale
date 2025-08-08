@@ -1,9 +1,3 @@
-// 라우트 파일들을 중앙에서 관리하는 인덱스
-
-export { default as OnboardingRoutes } from "./OnboardingRoutes";
-export { default as MyRoutes } from "./MyRoutes";
-export { default as RootRoutes } from "./root";
-export { default as DrawRoutes } from "./DrawRoutes";
-export { default as StoryRoutes } from "./StoryRoutes";
-export { default as ParentModeRoutes } from "./ParentModeRoutes";
-export { default as CommunityRoutes } from "./CommunityRoutes";
+version https://git-lfs.github.com/spec/v1
+oid sha256:caf5cad422c44ab072504454c89aa31823d3f022f37ce8d1a819143eb1800ca0
+size 541
