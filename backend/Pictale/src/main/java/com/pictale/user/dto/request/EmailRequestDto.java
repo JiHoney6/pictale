@@ -1,14 +1,3 @@
-package com.pictale.user.dto.request;
-
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-
-@Getter
-@AllArgsConstructor
-public class EmailRequestDto {
-    @Email(message = "이메일 형식이 아닙니다.")
-    @NotBlank
-    private String email;
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:ee28e92831c23f4edd093935975db903641701eedfb307cee61d29750fcb9d61
+size 522
