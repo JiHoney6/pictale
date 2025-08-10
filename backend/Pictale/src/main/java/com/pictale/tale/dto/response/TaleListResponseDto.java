@@ -1,18 +1,3 @@
-package com.pictale.tale.dto.response;
-
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import java.time.LocalDateTime;
-
-@Getter
-@AllArgsConstructor
-public class TaleListResponseDto {
-    private Long taleId;
-    private String taleTitle;
-    private String taleCover;
-    private Boolean publish;
-    private String taleSummary;
-    private LocalDateTime taleDate;
-    private String subjectName;
-    private String nickname;
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:54e3713fb64679cdaff0f53f55326c0146ab6a6f62c19292f0fdff0da0e3726a
+size 1205

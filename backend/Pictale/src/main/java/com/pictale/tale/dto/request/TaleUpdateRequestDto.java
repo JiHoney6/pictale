@@ -1,13 +1,3 @@
-package com.pictale.tale.dto.request;
-
-import lombok.Getter;
-
-@Getter
-public class TaleUpdateRequestDto {
-    private Long taleId;
-    private String taleTitle;
-    private String taleCover;
-    private Boolean publish;
-    private String taleSummary;
-    private String taleDate;
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:fdf9d3e5ecb017ddff5b5d895657035cc810de0c1ed6657140d16e0a9e7f10b1
+size 1026
