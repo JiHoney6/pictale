@@ -1,14 +1,3 @@
-package com.pictale.auth.dto.response;
-
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-
-@Getter
-@AllArgsConstructor
-public class KakaoUserRegistResponseDto {
-    private String email;
-    private String kakaoId;
-    private String kakaoNickname;
-    private String oauthProvider;
-    private boolean isRegist;
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:4764c54849bcb1f5f165c4cc44aad574b10f3b0ec1298e746ca4f8e60119c729
+size 826
