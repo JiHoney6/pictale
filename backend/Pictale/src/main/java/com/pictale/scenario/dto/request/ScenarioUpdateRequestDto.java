@@ -1,17 +1,3 @@
-package com.pictale.scenario.dto.request;
-
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import lombok.Getter;
-
-@Getter
-public class ScenarioUpdateRequestDto {
-    @NotNull(message = "scenarioId는 필수입니다.")
-    private Long scenarioId;
-
-    @NotBlank(message = "시나리오 제목은 필수입니다.")
-    private String scenarioTitle;
-
-    @NotNull(message = "subjectId는 필수입니다.")
-    private Long subjectId;
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:bfa4b92f3eed67522cdfb8eb84aad04e052c14425c29f13d8a1a5ab2a6796795
+size 928
