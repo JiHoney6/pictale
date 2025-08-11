@@ -1,16 +1,3 @@
-package com.pictale.scene.dto.request;
-
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-
-@Getter
-@NoArgsConstructor
-@AllArgsConstructor
-public class SceneCreateRequestDto {
-
-    private Long scenarioId;
-    private Long placeId;
-    private Long timezoneId;
-
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:0044871b083618475c539d3b9dcd11ea2bf661ceceda5f96c4eb698123c7d7a3
+size 713

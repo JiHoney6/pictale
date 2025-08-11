@@ -1,18 +1,3 @@
-package com.pictale.element.dto.response;
-
-import com.pictale.word.domain.Word;
-import com.pictale.word.dto.response.WordDetailResponseDto;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-
-@Getter
-@AllArgsConstructor
-public class ElementResponseDto {
-    private final WordDetailResponseDto word;
-    private Long wordSeq;
-
-    public ElementResponseDto(Word word, Long wordSeq) {
-        this.word = WordDetailResponseDto.of(word, null);
-        this.wordSeq = wordSeq;
-    }
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:c03d5284adc15c2010a9ead72f26d103555e671d58d1b80ab270df88466d6603
+size 712

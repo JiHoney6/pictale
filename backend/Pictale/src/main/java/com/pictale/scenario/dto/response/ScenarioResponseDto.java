@@ -1,17 +1,3 @@
-package com.pictale.scenario.dto.response;
-
-import com.pictale.scene.dto.response.SceneResponseDto;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-
-import java.util.List;
-
-@Getter
-@AllArgsConstructor
-public class ScenarioResponseDto {
-    private Long scenarioId;
-    private String scenarioName;
-    private String subjectName;
-    private List<SceneResponseDto> scenes;
-
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:1e3919e2e835d0bd2b80c315b1c460bc9d3523998ed1913d6929e2416b8013d6
+size 753
