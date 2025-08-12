@@ -1,18 +1,3 @@
-package com.pictale.element.dto.request;
-
-import jakarta.validation.constraints.NotNull;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-
-@Setter
-@Getter
-@NoArgsConstructor
-@AllArgsConstructor
-public class ElementDeleteRequestDto {
-
-    @NotNull(message = "문장요소 ID는 필수입니다.")
-    private Long elementId;
-
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:64fe8a6bcc4a26c2fcf1204340a4caccc71197ffa6238d2f16d4212a05321169
+size 607

@@ -1,16 +1,3 @@
-package com.pictale.auth.dto.response;
-
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-
-@Getter
-@NoArgsConstructor
-public class JwtTokenResponseDto {
-    private String accessToken;
-    private String refreshToken;
-
-    public JwtTokenResponseDto(String accessToken,String refreshToken){
-        this.accessToken = accessToken;
-        this.refreshToken = refreshToken;
-    }
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:c8c6d2a433739610aa02b0b8c64257ab37b3564ff8aea733234b73f8a7b445a8
+size 699
