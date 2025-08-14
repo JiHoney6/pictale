@@ -1,14 +1,3 @@
-package com.pictale.bookmark.service;
-
-import com.pictale.bookmark.dto.request.BookmarkRequestDto;
-import com.pictale.bookmark.dto.response.BookmarkedListResponseDto;
-
-import java.util.List;
-
-public interface BookmarkService {
-    void doBookmark(String email, BookmarkRequestDto bookmarkRequestDto);
-
-    void deleteBookmark(String email, BookmarkRequestDto bookmarkRequestDto);
-
-    List<BookmarkedListResponseDto> getAllBookmarked(String email);
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:cc57a5b389fed394c44ca3bde684f53ea0982df2d7fc471a40146e83d8f180b1
+size 593
