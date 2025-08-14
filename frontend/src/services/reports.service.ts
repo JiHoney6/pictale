@@ -1,3 +1,21 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:85106fbef57238c1c5782af93825da030ab961c190d868ec1af8595812088f8c
-size 560
+import api from "../config/axiosInstance";
+
+export interface ReportReason {
+  reportContentId: number;
+  reportContent: string;
+}
+
+export interface CreateReportReq {
+  taleId: number;
+  reportContentId: number;
+  reportText: string;
+}
+
+export interface CreateReportRes {
+  report_id?: number;
+  message?: string;
+}
+
+// 신고 등록
+export const createReport = (payload: CreateReportReq) =>
+  api.post<CreateReportRes>("/reports", payload);
