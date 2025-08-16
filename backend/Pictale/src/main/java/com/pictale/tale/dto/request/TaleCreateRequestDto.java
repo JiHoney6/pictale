@@ -1,14 +1,3 @@
-package com.pictale.tale.dto.request;
-
-import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-
-@Getter
-@NoArgsConstructor
-@Schema(description = "그림책 생성 요청 DTO")
-public class TaleCreateRequestDto {
-
-    @Schema(description = "그림책을 생성할 시나리오 ID", example = "10", requiredMode = Schema.RequiredMode.REQUIRED)
-    private Long scenarioId;
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:fa16b7e99357195a109c891a7c4b17b40361ca8fbacc3a1e63bb1111ec3dd04d
+size 520
