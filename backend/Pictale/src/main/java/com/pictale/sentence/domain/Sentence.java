@@ -1,3 +1,45 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:ee2a01c496c3a32e7ea068c97f5337a4ff53f21a9a04d961c68c19cbdb1b9b09
-size 1095
+package com.pictale.sentence.domain;
+
+import com.pictale.element.domain.Element;
+import com.pictale.scene.domain.Scene;
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.util.List;
+import java.util.ArrayList;
+
+@Entity
+@Getter
+@Table(name = "sentences")
+@NoArgsConstructor
+@AllArgsConstructor
+public class Sentence {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long sentenceId;
+
+    @Column(nullable = false)
+    private Long sentenceSeq;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "scene_id", nullable = false)
+    private Scene scene;
+
+    @Getter
+    @OneToMany(mappedBy = "sentence", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @OrderBy("wordSeq ASC")
+    private List<Element> elements = new ArrayList<>();
+
+    public static Sentence of(Long sentenceSeq, Scene scene) {
+        Sentence sentence = new Sentence();
+        sentence.sentenceSeq = sentenceSeq;
+        sentence.scene = scene;
+        return sentence;
+    }
+
+    public void updateSentenceSeq(Long newSeq) {
+        this.sentenceSeq = newSeq;
+    }
+
+}

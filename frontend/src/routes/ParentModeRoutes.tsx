@@ -1,3 +1,18 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:c37fcf7c9812c28b7c087d219e0f299497cd1bbed56659e2a9ed4770bab8d1a8
-size 755
+import { Routes, Route } from "react-router-dom";
+import ParentModePage from "../pages/parent-mode/ParentModePage";
+import FilteringPage from "../pages/parent-mode/FilteringPage";
+import SetPasswordPage from "../pages/parent-mode/SetPasswordPage";
+import DeleteAccount from "../pages/parent-mode/DeleteAccount";
+import Goodbye from "../pages/parent-mode/Goodbye";
+
+export default function ParentModeRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<ParentModePage />} />
+      <Route path="/filtering" element={<FilteringPage />} />
+      <Route path="/password" element={<SetPasswordPage />} />
+      <Route path="/delete-account" element={<DeleteAccount />} />
+      <Route path="/goodbye" element={<Goodbye />} />
+    </Routes>
+  );
+}

@@ -1,3 +1,30 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:fca232912bd2aa140487b6b909961306967321668ec353894fc8af019f8120f5
-size 908
+import React from "react";
+import BackgroundLayout from "./core-layouts/BackgroundLayout";
+import CenterLayout from "./core-layouts/CenterLayout";
+import OnboardingBg from "../../assets/backgrounds/ui/OnboardingBackground.png";
+
+interface OnboardingLayoutProps {
+  children: React.ReactNode;
+  backgroundImage?: string;
+  pageTitle?: React.ReactNode; // 페이지 제목 (선택사항)
+  hideSideSlots?: boolean; // 좌우 슬롯 숨김 (선택사항)
+}
+
+const OnboardingLayout: React.FC<OnboardingLayoutProps> = ({
+  children,
+  backgroundImage,
+  pageTitle,
+  hideSideSlots,
+}) => {
+  return (
+    <BackgroundLayout backgroundImage={backgroundImage || OnboardingBg}>
+      <CenterLayout
+        centerSlot={<div className="onboarding-container">{children}</div>}
+        pageTitle={pageTitle}
+        hideSideSlots={hideSideSlots}
+      />
+    </BackgroundLayout>
+  );
+};
+
+export default OnboardingLayout;

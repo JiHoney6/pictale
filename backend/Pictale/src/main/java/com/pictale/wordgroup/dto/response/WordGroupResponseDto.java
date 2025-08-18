@@ -1,3 +1,25 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:bdeaf24554ca95a2a2592f9afdb44a0453a00e9b115d8fc5b1f8e417fbe0f0a7
-size 831
+package com.pictale.wordgroup.dto.response;
+
+import com.pictale.wordgroup.domain.WordGroup;
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+
+@Getter
+@RequiredArgsConstructor
+@Schema(description = "단어 그룹 응답 DTO")
+public class WordGroupResponseDto {
+
+    @Schema(description = "단어 그룹 ID", example = "1", requiredMode = Schema.RequiredMode.REQUIRED)
+    private final Long wordGroupId;
+
+    @Schema(description = "단어 그룹명", example = "동물", requiredMode = Schema.RequiredMode.REQUIRED)
+    private final String wordGroup;
+
+    public static WordGroupResponseDto of(final WordGroup wordGroup){
+        return new WordGroupResponseDto(
+                wordGroup.getWordGroupId(),
+                wordGroup.getWordGroup()
+        );
+    }
+}

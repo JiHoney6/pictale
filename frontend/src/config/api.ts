@@ -1,3 +1,21 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:363f398468caf9dca2bcc5bcb1fe11a9b819177ca93756cfffd2bf32c9e2f093
-size 567
+// 공통 API 설정 및 URL 유틸
+
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "/api/v1";
+
+export const endpoints = {
+  words: "/words",
+  tales: "/tales",
+  talesImport: "/tales/import-and-create",
+  talesCustomCover: "/tales/custom-cover",
+  bookmarks: "/bookmarks",
+  stickers: "/stickers",
+  reactions: "/reactions",
+  users: "/users",
+  reports: "/reports",
+  auth : "/auth",
+  emailVerification: "/validate-email",
+  follows: "/follows",
+  oauth: "/oauth",
+} as const;
+
+export const buildUrl = (path: string) => `${API_BASE_URL}${path}`;

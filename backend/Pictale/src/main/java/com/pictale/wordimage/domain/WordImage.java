@@ -1,3 +1,46 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:b67a74ffd22e7e6cf7026befbdeb94b69dd145b056449ce813129fefbafa6691
-size 1110
+package com.pictale.wordimage.domain;
+
+import com.pictale.user.domain.User;
+import com.pictale.word.domain.Word;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Getter
+@Table(name = "word_images")
+@NoArgsConstructor
+@AllArgsConstructor
+public class WordImage {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "word_img_id", nullable = false)
+    private Long wordImageId;
+
+    @Column(name = "img", nullable = false)
+    private String img;
+
+    @Column(name = "word_img_caption", nullable = false)
+    private String wordImageCaption;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "word_id")
+    private Word word;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
+
+    public static WordImage of(String img, String wordImageCaption, Word word, User user) {
+        return new WordImage(
+                null,
+                img,
+                wordImageCaption,
+                word,
+                user
+        );
+    }
+
+}

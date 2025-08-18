@@ -1,3 +1,20 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:d6a4391f9a9753ae84d32510cb2af09e2c0b43f3a1a41e6f98960d3be27d9b51
-size 624
+package com.pictale.element.dto.response;
+
+import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+import java.util.List;
+
+@Getter
+@AllArgsConstructor
+@Schema(description = "문장 요소 목록 응답 DTO")
+public class ElementListResponseDto {
+
+    @ArraySchema(
+            schema = @Schema(implementation = ElementResponseDto.class, description = "문장에 포함된 요소 목록"),
+            arraySchema = @Schema(description = "문장 요소 배열")
+    )
+    private List<ElementResponseDto> elements;
+}

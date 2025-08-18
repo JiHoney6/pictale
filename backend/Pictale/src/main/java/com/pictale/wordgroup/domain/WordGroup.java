@@ -1,3 +1,27 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:0c99a48f8803cad2980f71f94008eb8354b2b91ea280ec22ebdf1659ce4c68bd
-size 695
+package com.pictale.wordgroup.domain;
+
+import com.pictale.wordgroup.dto.response.WordGroupResponseDto;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Getter
+@Table(name = "word_groups")
+@AllArgsConstructor
+@NoArgsConstructor
+public class WordGroup {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "word_group_id")
+    private Long wordGroupId;
+
+    @Column(name = "word_group", nullable = false)
+    private String wordGroup;
+
+    public WordGroup of(WordGroupResponseDto wordGroupResponseDto){
+        return new WordGroup(null, wordGroupResponseDto.getWordGroup());
+    }
+}

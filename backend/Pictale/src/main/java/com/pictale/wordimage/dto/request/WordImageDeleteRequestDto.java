@@ -1,3 +1,16 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:4c02de8bd8d84f6360c0d769b3428d14e545eb58b165e9eeeb5214f9c47cfe83
-size 544
+package com.pictale.wordimage.dto.request;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotNull;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+@Getter
+@NoArgsConstructor
+@Schema(description = "단어 이미지 삭제 요청 DTO")
+public class WordImageDeleteRequestDto {
+
+    @Schema(description = "삭제할 단어 이미지 ID", example = "1", requiredMode = Schema.RequiredMode.REQUIRED)
+    @NotNull(message = "단어 이미지 ID는 필수입니다.")
+    private Long wordImageId;
+}

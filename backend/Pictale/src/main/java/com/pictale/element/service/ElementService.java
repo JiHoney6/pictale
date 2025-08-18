@@ -1,3 +1,16 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:57fd1f1d0f9f88478e8ce852a19f420a368bf2bc815eae6f1cfe9174ea7c001f
-size 685
+package com.pictale.element.service;
+
+import com.pictale.element.dto.request.ElementCreateRequestDto;
+import com.pictale.element.dto.request.ElementUpdateRequestDto;
+import com.pictale.element.dto.request.ElementDeleteRequestDto;
+import com.pictale.element.dto.response.ElementCreateResponseDto;
+import com.pictale.element.dto.response.ElementListResponseDto;
+
+public interface ElementService {
+
+    ElementCreateResponseDto createElement(String email, ElementCreateRequestDto requestDto);
+    ElementListResponseDto getElementsBySentenceId(Long sentenceId);
+    void updateElementSeq(ElementUpdateRequestDto requestDto);
+    void deleteElement(ElementDeleteRequestDto requestDto);
+
+}

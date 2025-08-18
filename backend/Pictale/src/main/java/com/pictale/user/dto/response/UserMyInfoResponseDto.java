@@ -1,3 +1,47 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:52bc941ef16b9d303e4947d8fd451003113c0362a89473a1b65166da1f5738ea
-size 1613
+package com.pictale.user.dto.response;
+
+import com.pictale.user.domain.User;
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+import java.time.LocalDate;
+
+@Getter
+@AllArgsConstructor
+@Schema(description = "내 정보 조회 응답 DTO")
+public class UserMyInfoResponseDto {
+
+    @Schema(description = "내 정보 조회 응답 DTO")
+    private String userName;
+
+    @Schema(name = "nickname", description = "사용자 닉네임", example = "PictaleUser")
+    private String nickname;
+
+    @Schema(name = "profileImage", description = "프로필 이미지 URL", example = "https://example.com/profile.jpg")
+    private String profileImage;
+
+    @Schema(name = "birthday", description = "생년월일(yyyy-MM-dd)", example = "2010-05-03")
+    private LocalDate birthday;
+
+    @Schema(name = "state", description = "계정 활성 상태", example = "true")
+    private boolean state;
+
+    @Schema(name = "followerCount", description = "팔로워 수", example = "12")
+    private int followerCount;
+
+    //@Schema(name = "taleCount", description = "작성한 그림책 수", example = "5")
+    private int taleCount;
+    //todo: tale service완성되면 가져오기
+    public static UserMyInfoResponseDto of(User user, int followerCount , int taleCount) {
+        return new UserMyInfoResponseDto(
+                user.getUserName(),
+                user.getNickname(),
+                user.getProfileImage(),
+                user.getBirthday(),
+                user.isState(),
+                followerCount,
+                taleCount
+        );
+    }
+}

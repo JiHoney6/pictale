@@ -1,3 +1,24 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:7c1226613f45062bfa12f2126d88b71f5f92670eb7dd4460a97787352c00feca
-size 599
+package com.pictale.user.dto.response;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@Getter
+@AllArgsConstructor
+@Schema(description = "팔로우 리스트 응답 DTO")
+public class GetFollowListResponseDto {
+    @Schema(
+            name = "email",
+            description = "사용자 이메일",
+            example = "test@test.com"
+    )
+    private String email;
+    @Schema(
+            name = "nickname",
+            description = "사용자 닉네임",
+            example = "PictaleUser"
+    )
+    private String nickname;
+
+}

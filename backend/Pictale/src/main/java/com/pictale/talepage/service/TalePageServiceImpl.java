@@ -1,3 +1,39 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:35e8f0b559e892a3410861fb2d8581cde2fc8cace216d566a73669b5644c6308
-size 1365
+package com.pictale.talepage.service;
+
+import com.pictale.tale.exception.TaleNotFoundException;
+import com.pictale.tale.repository.TaleRepository;
+import com.pictale.talepage.domain.TalePage;
+import com.pictale.talepage.dto.response.TalePageResponseDto;
+import com.pictale.talepage.exception.TalePageNotFoundException;
+import com.pictale.talepage.repository.TalePageRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class TalePageServiceImpl implements TalePageService {
+
+    private final TaleRepository taleRepository;
+    private final TalePageRepository talePageRepository;
+
+    @Override
+    public TalePageResponseDto getTalePage(Long taleId, Long sceneSeq) {
+        TalePage page = talePageRepository.findByTale_TaleIdAndSceneSeq(taleId, sceneSeq)
+                .orElseThrow(() -> new TalePageNotFoundException(taleId, sceneSeq));
+
+        return TalePageResponseDto.from(page);
+    }
+
+    @Override
+    public List<TalePageResponseDto> getAllTalePages(Long taleId) {
+        taleRepository.findById(taleId).orElseThrow(TaleNotFoundException::new);
+
+        return talePageRepository.findAllByTale_TaleIdOrderBySceneSeqAsc(taleId)
+                .stream()
+                .map(TalePageResponseDto::from)
+                .toList();
+    }
+
+}

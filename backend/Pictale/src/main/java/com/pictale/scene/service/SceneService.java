@@ -1,3 +1,13 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:a1a4421a194d103ccce2e9c6c63aa94221011e2db19e815debc152858c7eb0f4
-size 520
+package com.pictale.scene.service;
+
+import com.pictale.scene.dto.request.SceneCreateRequestDto;
+import com.pictale.scene.dto.request.SceneDeleteRequestDto;
+import com.pictale.scene.dto.request.SceneUpdateRequestDto;
+import com.pictale.scene.dto.response.SceneResponseDto;
+
+public interface SceneService {
+    Long createScene(SceneCreateRequestDto requestDto);
+    SceneResponseDto getScene(Long sceneId);
+    void updateScene(SceneUpdateRequestDto requestDto);
+    void deleteScene(SceneDeleteRequestDto requestDto);
+}

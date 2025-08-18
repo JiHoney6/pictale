@@ -1,3 +1,14 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:4b55fd025efbfac2ba316394fc08ffdb53fe12bd853448af99b09ef86ebc1a70
-size 536
+package com.pictale.report.service;
+
+import com.pictale.report.dto.request.RegistReportReqeustDto;
+import com.pictale.report.dto.response.GetReportByTaleIdResponseDto;
+import com.pictale.report.dto.response.GetReportResponseListDto;
+
+import java.util.List;
+
+public interface ReportService {
+    void registReport(String email, RegistReportReqeustDto registReportReqeustDto);
+    List<GetReportResponseListDto> getReportList();
+    List<GetReportByTaleIdResponseDto> getReportByTaleId(Long taleId);
+    void deleteReport(Long taleId);
+}

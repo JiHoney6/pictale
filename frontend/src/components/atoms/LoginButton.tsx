@@ -1,3 +1,47 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:5c91782c1261e8736abb7c5fc96d817746322dd6f77b2c18c9c864373c844111
-size 959
+// LoginButton.tsx
+import React from "react";
+import { Link } from "react-router-dom";
+import "./LoginButton.css";
+
+interface LoginButtonProps {
+  label: string;
+  to?: string;
+  type?: "submit" | "button";
+  buttonType?: "filled" | "outlined";
+  className?: string;
+  onClick?: () => void;
+}
+
+const LoginButton: React.FC<LoginButtonProps> = ({ 
+  label, 
+  to, 
+  type = "button", 
+  buttonType = "filled",
+  className = "",
+  onClick 
+}) => {
+  // Link로 사용하는 경우
+  if (to) {
+    return (
+      <Link 
+        to={to} 
+        className={`login-button ${buttonType === "filled" ? "filled" : "outlined"} ${className}`}
+      >
+        {label}
+      </Link>
+    );
+  }
+
+  // 일반 버튼으로 사용하는 경우
+  return (
+    <button
+      type={type}
+      onClick={onClick}
+      className={`login-button ${buttonType === "filled" ? "filled" : "outlined"} ${className}`}
+    >
+      {label}
+    </button>
+  );
+};
+
+export default LoginButton;

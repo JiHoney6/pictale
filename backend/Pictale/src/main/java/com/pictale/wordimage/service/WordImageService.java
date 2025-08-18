@@ -1,3 +1,16 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:e8f3e265201074084f5122a0217bae21848ab4d2af55c6f7c80f3f2d67530370
-size 513
+package com.pictale.wordimage.service;
+
+import com.pictale.word.dto.response.WordDetailResponseDto;
+import com.pictale.wordimage.dto.request.WordImageDeleteRequestDto;
+import org.springframework.web.multipart.MultipartFile;
+
+public interface WordImageService {
+
+    // Create
+    void createWordImage(Long wordId, String userEmail, MultipartFile file);
+
+    void deleteWordImage(WordImageDeleteRequestDto wordImageDeleteRequestDto, String userEmail);
+
+    WordDetailResponseDto getWordImage(Long wordImageId);
+
+}

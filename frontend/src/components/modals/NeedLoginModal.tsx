@@ -1,3 +1,25 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:1f9ed5a2e21b3fa4f7ca1a1cac5ce9cc300e5025db9850bfb01751f723c68d87
-size 661
+import React from "react";
+import styles from "./Modal.module.css";
+import TextButton from "../atoms/TextButton";
+
+interface NeedLoginModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+const NeedLoginModal: React.FC<NeedLoginModalProps> = ({ isOpen, onClose }) => {
+  if (!isOpen) return null;
+
+  return (
+    <div className={styles.modalOverlay}>
+      <div className={styles.modalContent}>
+        <div className={styles.text}>로그인이 필요해요!</div>
+        <div className={styles.buttonArea}>
+          <TextButton label="OK!" onClick={onClose}>OK!</TextButton>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default NeedLoginModal;

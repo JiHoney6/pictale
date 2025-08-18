@@ -1,3 +1,26 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:4764c54849bcb1f5f165c4cc44aad574b10f3b0ec1298e746ca4f8e60119c729
-size 826
+package com.pictale.auth.dto.response;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@Getter
+@AllArgsConstructor
+@Schema(description = "카카오 사용자 회원가입 결과 응답 DTO")
+public class KakaoUserRegistResponseDto {
+
+    @Schema(description = "사용자 이메일", example = "user@example.com")
+    private String email;
+
+    @Schema(description = "카카오 OAuth ID", example = "1234567890123456789")
+    private String kakaoId;
+
+    @Schema(description = "카카오 닉네임", example = "카카오닉")
+    private String kakaoNickname;
+
+    @Schema(description = "OAuth 제공자", example = "kakao")
+    private String oauthProvider;
+
+    @Schema(description = "회원가입 완료 여부", example = "true")
+    private boolean isRegist;
+}

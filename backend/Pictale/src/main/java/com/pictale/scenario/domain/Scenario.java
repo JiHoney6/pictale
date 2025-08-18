@@ -1,3 +1,54 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:e0b3603edc94e5419c6bc08a8e486dd186c8ed468b1185024e3f05f3965d32d1
-size 1454
+package com.pictale.scenario.domain;
+
+import com.pictale.scene.domain.Scene;
+import com.pictale.subject.domain.Subject;
+import com.pictale.user.domain.User;
+import jakarta.persistence.*;
+import lombok.*;
+import java.util.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Getter
+@Setter
+@Table(name = "scenarios")
+@AllArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+public class Scenario {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "scenario_id", nullable = false)
+    private Long scenarioId;
+
+    @Column(name = "scenario_name", nullable = false, length = 50)
+    private String scenarioName;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "subject_id", nullable = false)
+    private Subject subject;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+    @Column(name = "scenario_time", nullable = false)
+    private LocalDateTime scenarioTime;
+
+    @OneToMany(mappedBy = "scenario", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @OrderBy("sceneSeq ASC")
+    private List<Scene> scenes = new ArrayList<>();
+
+    @PrePersist
+    @PreUpdate
+    public void updateTime() {
+        this.scenarioTime = LocalDateTime.now();
+    }
+
+    public Scenario(String scenarioName, Subject subject, User user) {
+        this.scenarioName = scenarioName;
+        this.subject = subject;
+        this.user = user;
+    }
+
+}
