@@ -1,3 +1,26 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:c84f9acb27cd3713ff35e34b88f19b1f631036ac5ba80f2b4c3ced7930c09c0c
-size 839
+package com.pictale.background.dto.response;
+
+import com.pictale.place.dto.response.PlaceResponseDto;
+import com.pictale.timezone.dto.response.TimezoneResponseDto;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+
+@Getter
+@RequiredArgsConstructor
+public class BackgroundResponseDto {
+    private final PlaceResponseDto place;
+    private final TimezoneResponseDto timezone;
+    private final String img;
+
+    public static BackgroundResponseDto of(PlaceResponseDto placeDto, TimezoneResponseDto timezoneDto) {
+        String imageUrl = String.format(
+                "/images/backgrounds/%s/%s_%s.png",
+                placeDto.getPlaceName(),
+                placeDto.getPlaceName(),
+                timezoneDto.getTimezoneName()
+        );
+        return new BackgroundResponseDto(placeDto, timezoneDto, imageUrl);
+    }
+
+
+}

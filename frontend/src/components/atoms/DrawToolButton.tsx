@@ -1,3 +1,43 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:2b5f86504c2a83ddf5aa221b4f8f2f378eb35e84a0534def37df6b5505f66a14
-size 987
+import React from "react";
+import "./DrawToolButton.css";
+import type { DrawingTool } from "../../contexts/DrawingContext";
+
+interface DrawToolButtonProps {
+  icon: string; // SVG 아이콘 경로
+  tool: DrawingTool; // 도구 정보
+  label: string; // 도구 이름
+  isSelected?: boolean; // 선택된 상태
+  onClick?: (tool: DrawingTool) => void;
+  size?: number; // 버튼 크기 (px)
+}
+
+const DrawToolButton: React.FC<DrawToolButtonProps> = ({
+  icon,
+  tool,
+  label,
+  isSelected = false,
+  onClick,
+  size = 100,
+}) => {
+  const handleClick = () => {
+    if (onClick) {
+      onClick(tool);
+    }
+  };
+
+  return (
+    <button
+      className={`tool-button ${isSelected ? "selected" : ""}`}
+      style={{
+        width: `${size}px`,
+        height: `${size}px`,
+      }}
+      onClick={handleClick}
+      title={label} // 툴팁으로 라벨 표시
+    >
+      <img src={icon} alt={label} className="tool-button-icon" />
+    </button>
+  );
+};
+
+export default DrawToolButton;

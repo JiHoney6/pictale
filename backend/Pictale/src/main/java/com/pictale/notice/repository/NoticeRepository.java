@@ -1,3 +1,14 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:aef29c8e3e37e72378392c9c69de38ebbf945418130e380f7e307697b42eb107
-size 578
+package com.pictale.notice.repository;
+
+import com.pictale.notice.domain.Notice;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface NoticeRepository extends JpaRepository<Notice,Long> {
+    List<Notice> findByUser_EmailOrderByNoticeTimeDesc(String recipientEmail);
+    List<Notice> findByNoticeTextContainingOrderByNoticeTimeDesc(String text);
+    List<Notice> findByUser_EmailAndNoticeTextContainingOrderByNoticeTimeDesc(
+            String recipientEmail, String text);
+    List<Notice> findAllByOrderByNoticeTimeDesc();
+}

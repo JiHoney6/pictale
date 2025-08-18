@@ -1,3 +1,44 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:0c57fa228242794691c31db7f3c9f50bd36e9f87b6e1afa85a3d9c6716e111e9
-size 1463
+package com.pictale.timezone;
+
+import com.pictale.timezone.dto.response.TimezoneResponseDto;
+import com.pictale.timezone.service.TimezoneServiceImpl;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.*;
+
+@SpringBootTest
+@Transactional(readOnly = true)
+class TimezoneServiceImplIntegrationTest {
+
+    @Autowired
+    private TimezoneServiceImpl timezoneServiceImpl;
+
+    @Test
+    @DisplayName("실제 DB에서 전체 시간대를 조회한다.")
+    void getAllTimezones_fromDb() {
+        List<TimezoneResponseDto> result = timezoneServiceImpl.getAllTimezones();
+
+        assertThat(result).hasSize(2);
+        assertThat(result)
+                .extracting("timezoneId", "timezoneNameKr")
+                .containsExactlyInAnyOrder(
+                        tuple(1L, "낮"),
+                        tuple(2L, "밤")
+                );
+    }
+
+    @Test
+    @DisplayName("실제 DB에서 단건 시간대를 조회한다.")
+    void getTimezoneById_fromDb() {
+        TimezoneResponseDto result = timezoneServiceImpl.getTimezoneById(2L);
+
+        assertThat(result.getTimezoneName()).isEqualTo("night");
+        assertThat(result.getTimezoneNameKr()).isEqualTo("밤");
+    }
+}

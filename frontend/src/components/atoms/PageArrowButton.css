@@ -1,3 +1,33 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:e25edfdb3a401cb4d92e265213fdca88b84cd74e80e78218f66a6d9a9f5b7fbd
-size 690
+.page-arrow-button {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  background: rgba(0, 0, 0, 0.2);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-arrow-button .arrow-body {
+  width: 24px;
+  height: 33.85px;
+  background: rgba(255, 255, 255, 0.5);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.page-arrow-button.left .arrow-body {
+  transform: rotate(180deg);
+}
+
+.page-arrow-button.right .arrow-body {
+  transform: none;
+}
+
+/* ✅ 사용 예시 (TSX)
+<PageArrowButton direction="left" onClick={goToPreviousPage} />
+<PageArrowButton direction="right" onClick={goToNextPage} />
+*/

@@ -1,3 +1,36 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:6a1afb64bc5b97e01b0e146b8b81528339a438f370bc3740ff02e3a5b91246d3
-size 877
+import api from "../config/axiosInstance";
+import { endpoints } from "../config/api";
+
+export interface StickerDto {
+  stickerId: number;
+  stickerImage: string;
+}
+
+export interface ReactionBackgroundDto {
+  reactionTableUrl: string;
+}
+
+export interface AddReactionPayload {
+  stickerId: number;
+  taleId: number;
+  x: number;
+  y: number;
+}
+
+export const CommentsService = {
+  async getStickers(): Promise<StickerDto[]> {
+    const res = await api.get<StickerDto[]>(endpoints.stickers);
+    return res.data;
+  },
+
+  async getReactionBackground(taleId: number): Promise<string | null> {
+    const res = await api.get<ReactionBackgroundDto>(
+      `${endpoints.reactions}/${taleId}`
+    );
+    return res.data?.reactionTableUrl ?? null;
+  },
+
+  async addReaction(payload: AddReactionPayload): Promise<void> {
+    await api.post<void>(`${endpoints.reactions}`, payload);
+  },
+};

@@ -1,3 +1,26 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:57b54833dfa28f34ca8323b351e241d9237f75ae01496ab4fba8f5bdfbbb313c
-size 869
+package com.pictale.common.image.controller;
+
+import com.pictale.common.image.model.FileType;
+import com.pictale.common.image.model.ImageUploadResponse;
+import com.pictale.common.image.service.ImageService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/image")
+public class ImageController {
+
+    private final ImageService imageService;
+
+    @PostMapping("/upload")
+    public ResponseEntity<ImageUploadResponse> uploadImage(
+            @RequestParam("file") MultipartFile file,
+            @RequestParam("type") FileType type) {
+        ImageUploadResponse response = imageService.uploadImage(file, type);
+        return ResponseEntity.ok(response);
+    }
+
+}

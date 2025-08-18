@@ -1,3 +1,34 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:b85890ee92ef172c73235809e16c61940881d312c9d3eae32133c6f086089b19
-size 622
+import React from 'react'
+import { Link } from 'react-router-dom'
+import './TextButton.css'
+
+interface ToLoginButtonProps {
+  label: string
+  className?: string
+  type?: 'button' | 'link'
+  to?: string
+  onClick?: () => void
+}
+
+const ToLoginButton: React.FC<ToLoginButtonProps> = ({
+  label,
+  type = 'button',
+  to = '/',
+  onClick,
+}) => {
+  if (type === 'link') {
+    return (
+      <Link to={to} className="to-login-button" onClick={onClick}>
+        {label}
+      </Link>
+    )
+  }
+
+  return (
+    <button className="to-login-button" onClick={onClick}>
+      {label}
+    </button>
+  )
+}
+
+export default ToLoginButton

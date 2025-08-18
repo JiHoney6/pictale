@@ -1,3 +1,11 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:5b895e32ea0aa17c160a05d2f535d4e154dc0e0624e982fb9129cb17e2105e4a
-size 595
+// 라우트 파일들을 중앙에서 관리하는 인덱스
+
+export { default as OnboardingRoutes } from "./OnboardingRoutes";
+export { default as MyRoutes } from "./MyRoutes";
+export { default as RootRoutes } from "./root";
+export { default as DrawRoutes } from "./DrawRoutes";
+export { default as StoryRoutes } from "./StoryRoutes";
+export { default as ParentModeRoutes } from "./ParentModeRoutes";
+export { default as CommunityRoutes } from "./CommunityRoutes";
+export { default as UserManagementRoutes } from "./UserManagementRoutes";
+export { default as BookRoutes } from "./BookRoutes";

@@ -1,3 +1,14 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:929b2a9f3fafc98d77f12d42bf70e5ccad638410d1bcb18efa76788b770831b6
-size 633
+package com.pictale.scenario.service;
+
+import com.pictale.scenario.dto.request.ScenarioCreateRequestDto;
+import com.pictale.scenario.dto.request.ScenarioDeleteRequestDto;
+import com.pictale.scenario.dto.request.ScenarioUpdateRequestDto;
+import com.pictale.scenario.dto.response.ScenarioResponseDto;
+
+public interface ScenarioService {
+    Long createScenario(ScenarioCreateRequestDto requestDto, Long userId);
+    ScenarioResponseDto getScenarioById(Long scenarioId, Long userId);
+    void updateScenario(ScenarioUpdateRequestDto requestDto, Long userId);
+    void deleteScenario(ScenarioDeleteRequestDto requestDto, Long userId);
+
+}

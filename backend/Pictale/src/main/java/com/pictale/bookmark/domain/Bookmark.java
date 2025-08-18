@@ -1,3 +1,37 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:69f605ef3c1c5a27e19278869988c9643727b7dfd094687522bd88e352bf03d9
-size 775
+package com.pictale.bookmark.domain;
+
+import com.pictale.user.domain.User;
+import com.pictale.tale.domain.Tale;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@Entity
+@Table(name = "bookmarks")
+@Getter
+@AllArgsConstructor
+public class Bookmark {
+
+    @EmbeddedId
+    private BookmarkId id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @MapsId("userId")
+    @JoinColumn(name = "user_id")
+    private User user;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @MapsId("taleId")
+    @JoinColumn(name = "tale_id")
+    private Tale tale;
+
+    public Bookmark() {
+    }
+
+    public Bookmark(User user, Tale tale) {
+        this.user = user;
+        this.tale = tale;
+        this.id = new BookmarkId(user.getUserId(), tale.getTaleId());
+    }
+
+}

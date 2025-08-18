@@ -1,3 +1,26 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:7ab87e568f60479c85d9b980d2c7b542c7c467c4d09ab89d98c511a681642c95
-size 837
+package com.pictale.sticker.service;
+
+import com.pictale.sticker.domain.Sticker;
+import com.pictale.sticker.dto.response.GetStickersResponseDto;
+import com.pictale.sticker.repository.StickerRepository;
+import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+@AllArgsConstructor
+@Transactional
+public class StickerServiceImpl implements StickerService{
+    private final StickerRepository stickerRepository;
+    @Override
+    public List<GetStickersResponseDto> getStickers() {
+        List<Sticker> stickers = stickerRepository.findAll();
+
+        return stickers.stream()
+                .map(GetStickersResponseDto::of)
+                .collect(Collectors.toList());
+    }
+}

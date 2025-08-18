@@ -1,3 +1,25 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:d49c48575e8dd61c1db671d10243d00c4668f570e0b53baa12ad2ffa17d1307f
-size 556
+@import url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2104@1.0/KoPubWorldDotum.css');
+
+.setting-button {
+  width: 200px;
+  height: 70px;
+  background-color: #B568D5;
+  border: none;
+  border-radius: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  cursor: pointer;
+  margin: 30px;
+}
+
+.setting-button-text {
+  color: #F9F9F9;
+  font-family: 'KoPubWorldDotum', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  white-space: pre-line; /* 줄바꿈 적용 */
+  line-height: 1.4;
+  text-align: center;
+}

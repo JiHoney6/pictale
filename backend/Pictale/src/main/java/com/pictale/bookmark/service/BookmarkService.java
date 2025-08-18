@@ -1,3 +1,14 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:4aebe6eb682ed1b68aa430bc9a0d58fea06b98d02e25c860730393c30b0739e4
-size 569
+package com.pictale.bookmark.service;
+
+import com.pictale.bookmark.dto.request.BookmarkRequestDto;
+import com.pictale.bookmark.dto.response.BookmarkedListResponseDto;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
+public interface BookmarkService {
+    void doBookmark(String email, BookmarkRequestDto bookmarkRequestDto);
+
+    void deleteBookmark(String email, BookmarkRequestDto bookmarkRequestDto);
+
+    Page<BookmarkedListResponseDto> getAllBookmarked(String email, String sort, Long subjectId, Pageable pageable);
+}

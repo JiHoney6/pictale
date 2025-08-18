@@ -1,3 +1,49 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:114f907d14bec0c40d7442299ebdb3ecf6d322764edc5d517b8ea9a6701251e4
-size 1216
+import React from "react";
+import BaseLayout from "./core-layouts/BaseLayout";
+import { BackButton, HomeButton, ButtonGroup } from "../ui/HeaderButtons";
+
+// Community 섹션 전용 Props
+type CommunityLayoutProps = {
+  children: React.ReactNode;
+  pageTitle?: string; // 페이지 제목 ("커뮤니티", "친구 목록" 등)
+  // 필요시 오버라이드할 수 있는 다른 슬롯들
+  leftSidebar?: React.ReactNode;
+  rightSidebar?: React.ReactNode;
+  footerItems?: React.ReactNode[];
+};
+
+function CommunityLayout({
+  children,
+  pageTitle = "커뮤니티", // 기본값
+  leftSidebar,
+  rightSidebar,
+  footerItems,
+}: CommunityLayoutProps) {
+  // 뒤로가기 버튼
+  const headerLeft = <BackButton />;
+
+  // 헤더 중앙 - 페이지 제목
+  const headerCenter = pageTitle;
+
+  // 마이룸 버튼
+  const headerRight = (
+    <ButtonGroup>
+      <HomeButton label="마이룸" />
+    </ButtonGroup>
+  );
+
+  return (
+    <BaseLayout
+      headerLeft={headerLeft}
+      headerCenter={headerCenter}
+      headerRight={headerRight}
+      leftSidebar={leftSidebar}
+      rightSidebar={rightSidebar}
+      footerItems={footerItems}
+    >
+      {children}
+    </BaseLayout>
+  );
+}
+
+export default CommunityLayout;
