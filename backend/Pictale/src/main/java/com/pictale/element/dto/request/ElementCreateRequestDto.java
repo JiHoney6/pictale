@@ -1,19 +1,3 @@
-package com.pictale.element.dto.request;
-
-import jakarta.validation.constraints.NotNull;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-
-@Getter
-@NoArgsConstructor
-@AllArgsConstructor
-public class ElementCreateRequestDto {
-
-    @NotNull(message = "문장 ID는 필수입니다.")
-    private Long sentenceId;
-
-    @NotNull(message = "단어 ID는 필수입니다.")
-    private Long wordId;
-
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:4f04619b04ddf5b62d979b7c5d34b56d5a41250feda78ff023c72f90787b0888
+size 938

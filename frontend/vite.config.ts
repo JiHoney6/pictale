@@ -1,19 +1,3 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import svgr from 'vite-plugin-svgr'
-import tailwindcss from '@tailwindcss/vite'
-import path from 'path'
-
-export default defineConfig({
-  plugins: [react(), svgr({
-    svgrOptions: {
-      icon: true,
-      exportType: 'named',
-    }
-  }), tailwindcss()],
-  resolve: {
-    alias: {
-      '@': path.resolve(__dirname, './src'),
-    },
-  },
-})
+version https://git-lfs.github.com/spec/v1
+oid sha256:89c679418f82bebd6a4d5b270fed08ad97577d2dd83d69ca976031ebb40b817e
+size 1231
